@@ -1,0 +1,21 @@
+# Credenciais
+.env
+.env.*
+!.env.example
+
+# Arquivos temporários do Python
+__pycache__/
+*.pyc
+
+# Ambientes virtuais
+.venv/
+venv/
+
+# Dependências
+node_modules/
+
+# Backups do banco
+*.backup
+
+# Arquivos temporários
+*.log

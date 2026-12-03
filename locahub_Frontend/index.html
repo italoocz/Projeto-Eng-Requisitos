@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="LocaHub - Sistema de Gestão de Aluguéis">
+
+    <title>LocaHub - Gestão de Aluguéis</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="api.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div id="erroSessao"
+         role="alert"
+         class="auth-erro"
+         hidden>
+    </div>
+
+    <div class="app" id="appAutenticado" hidden>
+
+        <!-- MENU LATERAL -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    ⌂
+                </div>
+
+                <div>
+                    <strong>LocaHub</strong>
+                    <small>Gestão de aluguéis</small>
+                </div>
+
+            </div>
+
+            <nav id="nav" aria-label="Menu principal">
+
+                <button
+                    type="button"
+                    class="nav-item active"
+                    data-page="dashboard">
+
+                    <span>▦</span>
+                    Visão geral
+
+                </button>
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="imoveis">
+
+                    <span>⌂</span>
+                    Imóveis
+
+                </button>
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="inquilinos">
+
+                    <span>♙</span>
+                    Inquilinos
+
+                </button>
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="contratos">
+
+                    <span>▤</span>
+                    Contratos
+
+                </button>
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="financeiro">
+
+                    <span>◉</span>
+                    Financeiro
+
+                </button>
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="manutencao">
+
+                    <span>⚒</span>
+                    Manutenção
+
+                </button>
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="relatorios">
+
+                    <span>▥</span>
+                    Relatórios
+
+                </button>
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="configuracoes">
+
+                    <span>⚙</span>
+                    Configurações
+
+                </button>
+
+            </nav>
+
+            <!-- USUÁRIO AUTENTICADO -->
+
+            <div class="side-foot">
+
+                <span class="avatar">
+                    LH
+                </span>
+
+                <div>
+
+                    <strong id="usuarioNome">
+                        Usuário
+                    </strong>
+
+                    <small id="usuarioConta"></small>
+
+                </div>
+
+            </div>
+
+            <!-- BOTÃO DE LOGOUT -->
+
+            <button
+                type="button"
+                id="sairConta"
+                class="nav-item sair-conta">
+
+                Sair da conta
+
+            </button>
+
+        </aside>
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+
+        <div class="main-area">
+
+            <header class="topbar">
+
+                <div class="top-left">
+
+                    <button
+                        type="button"
+                        id="menuToggle"
+                        class="icon-btn"
+                        aria-label="Abrir menu">
+
+                        ☰
+
+                    </button>
+
+                    <span id="breadcrumb">
+                        Visão geral
+                    </span>
+
+                </div>
+
+                <div class="top-right">
+
+                    <span class="online-dot"></span>
+
+                    <span>
+                        LocaHub - Ambiente Local
+                    </span>
+
+                    <span class="avatar small">
+                        LH
+                    </span>
+
+                </div>
+
+            </header>
+
+            <!-- PÁGINAS DO SISTEMA -->
+
+            <main id="content" tabindex="-1">
+
+            </main>
+
+        </div>
+
+    </div>
+
+
+    <!-- MENU RESPONSIVO -->
+
+    <div class="overlay"
+         id="overlay"
+         hidden>
+    </div>
+
+
+    <!-- FORMULÁRIO DE CADASTRO E EDIÇÃO -->
+
+    <dialog id="formDialog" class="modal">
+
+        <form id="entityForm">
+
+            <div class="modal-header">
+
+                <h2 id="dialogTitle">
+                    Novo cadastro
+                </h2>
+
+                <button
+                    type="button"
+                    id="closeDialog"
+                    class="icon-btn"
+                    aria-label="Fechar formulário">
+
+                    ✕
+
+                </button>
+
+            </div>
+
+            <div id="formFields"
+                 class="form-fields">
+            </div>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="btn secondary"
+                    id="cancelDialog">
+
+                    Cancelar
+
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn primary">
+
+                    Salvar
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- MENSAGENS DO SISTEMA -->
+
+    <div
+        id="toast"
+        class="toast"
+        role="status"
+        aria-live="polite">
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,8 @@
+fastapi==0.165.0
+uvicorn==0.54.0
+sqlalchemy==2.1.9
+pg8000==1.31.7
+python-dotenv==1.2.4
+PyJWT==2.15.1
+pwdlib[argon2]==0.4.2
+httpx==0.28.1

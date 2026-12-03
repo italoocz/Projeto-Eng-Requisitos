@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Entrar no LocaHub</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="api.js" defer></script>
+    <script src="sessao.js" defer></script>
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-card">
+
+        <div class="brand">
+            <div class="brand-icon">⌂</div>
+
+            <div>
+                <strong>LocaHub</strong>
+                <small>Gestão de aluguéis</small>
+            </div>
+        </div>
+
+        <div class="auth-body">
+
+            <h1>Entrar no LocaHub</h1>
+
+            <p>Gerencie suas locações em um só lugar.</p>
+
+            <div id="mensagemAuth"
+                 role="alert"
+                 class="auth-erro"
+                 hidden>
+            </div>
+
+            <form id="formAuth" data-tipo="login" method="post" onsubmit="return false">
+
+                <label class="field">
+                    E-mail
+
+                    <input
+                        type="email"
+                        name="email"
+                        autocomplete="email"
+                        maxlength="150"
+                        required>
+                </label>
+
+                <label class="field">
+                    Senha
+
+                    <input
+                        type="password"
+                        name="senha"
+                        autocomplete="current-password"
+                        maxlength="128"
+                        required>
+                </label>
+
+                <button class="btn primary" type="submit" disabled>
+                    Entrar no LocaHub
+                </button>
+
+            </form>
+
+            <noscript>Ative o JavaScript para entrar com segurança.</noscript>
+
+            <p>
+                <a href="cadastro.html">Criar uma conta</a>
+            </p>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>
